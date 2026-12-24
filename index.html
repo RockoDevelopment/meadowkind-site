@@ -18,146 +18,799 @@
   <link rel="icon" href="assets/img/meadowkind-icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
   <style>
 :root {
   --bg: #F7F4EE;
+  --bg-warm: #F1ECE3;
   --card: #FFFFFF;
-  --card-alt: #FBF9F5;
-  --tint: #F1ECE3;
-  --line: #E6E0D5;
+  --card-soft: #FBF9F5;
+  --line: #E4DDD0;
+  --line-strong: #D3CBB9;
   --forest: #1E352B;
   --forest-2: #2A4739;
+  --forest-deep: #15261F;
   --sage: #4B6B5A;
   --sage-soft: #E7ECE7;
+  --gold: #B08D57;
   --terra: #B8734B;
   --terra-soft: #F4E7DE;
-  --ink: #3D3A34;
-  --brown: #5E5448;
-  --muted: #8A8278;
+  --ink: #2B2A26;
+  --brown: #575046;
+  --muted: #7C7468;
   --cream: #F7F4EE;
   --serif: 'Cormorant Garamond', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
   --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
 img { max-width: 100%; height: auto; }
 a { color: var(--forest); }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 max(24px, env(safe-area-inset-left, 0px));
+}
 
-/* nav */
-.nav { position: sticky; top: 0; z-index: 20; background: var(--forest); color: var(--cream); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); }
-.brand img { width: 44px; height: 44px; border-radius: 11px; display: block; border: 1px solid rgba(247,244,238,0.22); }
-.wordmark { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: 0.18em; line-height: 1; }
-.nav-links { display: flex; align-items: center; gap: 28px; }
-.nav-links a { color: var(--cream); text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: 0.01em; }
-.nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Header */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(30, 53, 43, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(247, 244, 238, 0.12);
+  color: var(--cream);
+}
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 74px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+.brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: block;
+  border: 1px solid rgba(247, 244, 238, 0.22);
+}
+.wordmark {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.nav-links a {
+  color: rgba(247, 244, 238, 0.88);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.18s ease;
+}
+.nav-links a:hover { color: #FFFFFF; }
 .nav-links a.btn { color: var(--forest); }
 
-/* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px; border-radius: 999px; font-family: var(--sans); font-size: 16px; font-weight: 600; text-decoration: none; border: 1.5px solid transparent; line-height: 1.2; white-space: nowrap; }
-.btn-primary { background: var(--forest); color: var(--cream); border-color: var(--forest); }
-.btn-primary:hover { background: var(--forest-2); border-color: var(--forest-2); }
-.btn-outline { background: transparent; color: var(--forest); border-color: var(--forest); }
-.btn-outline:hover { background: var(--sage-soft); }
-.btn-nav { min-height: 40px; padding: 8px 18px; font-size: 15px; background: var(--cream); color: var(--forest); border-color: var(--cream); }
-.btn-nav:hover { background: #FFFFFF; }
-
-/* hero */
-.hero { background: var(--bg); border-bottom: 1px solid var(--line); padding: 72px 0 80px; text-align: center; }
-.hero-icon { width: 112px; height: 112px; border-radius: 26px; display: block; margin: 0 auto 20px; box-shadow: 0 6px 18px rgba(30,53,43,0.18); }
-.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--sage-soft); color: var(--forest-2); border: 1px solid #D3DDD4; border-radius: 999px; padding: 5px 14px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; }
-.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); display: inline-block; }
-.kicker { margin: 22px 0 6px; color: var(--sage); font-size: 14px; font-weight: 700; letter-spacing: 0.2em; }
-h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(56px, 9vw, 92px); line-height: 1; color: var(--forest); margin: 0 0 18px; letter-spacing: 0.01em; }
-.lead { max-width: 720px; margin: 0 auto; color: var(--brown); font-size: clamp(17px, 2vw, 20px); line-height: 1.65; }
-.hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
-
-/* sections */
-.section { padding: 72px 0; }
-.section-alt { background: var(--tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--sage); font-size: 13px; font-weight: 700; letter-spacing: 0.22em; margin: 0 0 8px; }
-.eyebrow::before, .eyebrow::after { content: ""; width: 40px; height: 1px; background: #C9D3CA; }
-h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 5vw, 46px); line-height: 1.15; color: var(--forest); margin: 0 0 36px; text-align: center; }
-h3 { font-family: var(--serif); font-weight: 600; color: var(--forest); line-height: 1.2; margin: 0; }
-
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 28px 22px; box-shadow: 0 1px 2px rgba(30,53,43,0.04); }
-.card h3 { font-size: 27px; margin-bottom: 14px; }
-.feature-list { list-style: none; margin: 0; padding: 0; }
-.feature-list li { position: relative; padding-left: 22px; margin: 0 0 10px; color: var(--ink); }
-.feature-list li::before { content: ""; position: absolute; left: 2px; top: 0.68em; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
-
-.faq-list { display: grid; gap: 16px; max-width: 860px; margin: 0 auto; }
-.faq-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; }
-.faq-card h3 { font-size: 25px; margin-bottom: 8px; }
-.faq-card p { margin: 0; color: var(--ink); }
-
-.notice { max-width: 860px; margin: 0 auto; background: var(--card-alt); border: 1px solid var(--line); border-left: 5px solid var(--terra); border-radius: 16px; padding: 36px 36px 32px; text-align: center; }
-.notice h2 { margin-bottom: 14px; font-size: clamp(30px, 4.5vw, 40px); }
-.notice p { margin: 0 auto; max-width: 720px; color: var(--ink); }
-.notice .hero-buttons { margin-top: 26px; }
-
-footer.site-footer { background: var(--forest); color: #E7ECE7; padding: 30px 0; font-size: 15px; }
-footer.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-footer.site-footer a { color: var(--cream); text-decoration: none; margin-left: 22px; }
-footer.site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* hero with featured screen */
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: 56px; }
-.hero .hero-copy { text-align: left; }
-.hero .hero-icon { margin: 0 0 20px; }
-.hero .lead { margin: 0; }
-.hero .hero-buttons { justify-content: flex-start; }
-.hero-shot { margin: 0; display: flex; justify-content: center; }
-.hero-shot img { width: 100%; max-width: 380px; height: auto; display: block; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(30,53,43,0.16); }
-
-/* Inside Meadowkind gallery */
-.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 22px; }
-.shot { margin: 0; }
-.shot img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(30,53,43,0.10); }
-
-@media (max-width: 960px) {
-  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
-@media (max-width: 860px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .hero .hero-copy { text-align: center; }
-  .hero .hero-icon { margin: 0 auto 20px; }
-  .hero .lead { margin: 0 auto; }
-  .hero .hero-buttons { justify-content: center; }
-  .hero-shot img { max-width: 320px; }
+.btn-primary {
+  background: var(--forest);
+  color: var(--cream);
+  border-color: var(--forest);
+  box-shadow: 0 8px 20px -8px rgba(30, 53, 43, 0.45);
 }
-@media (max-width: 820px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
+.btn-primary:hover {
+  background: var(--forest-2);
+  border-color: var(--forest-2);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--forest);
+  border-color: rgba(30, 53, 43, 0.34);
+}
+.btn-outline:hover {
+  background: var(--sage-soft);
+  border-color: var(--forest);
+}
+.btn-nav {
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 14px;
+  background: var(--cream);
+  color: var(--forest);
+  border-color: var(--cream);
+}
+.btn-nav:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+/* Realistic Smartphone Frame */
+.phone {
+  position: relative;
+  width: 286px;
+  flex-shrink: 0;
+  padding: 16px 10px 12px;
+  border-radius: 44px;
+  background: linear-gradient(155deg, #2B342F 0%, #141916 52%, #1E2521 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 0 0 1px rgba(18, 28, 23, 0.65),
+    0 34px 68px -16px rgba(22, 40, 31, 0.32),
+    0 14px 26px -10px rgba(22, 40, 31, 0.18);
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 108px;
+  width: 3px;
+  height: 54px;
+  border-radius: 3px 0 0 3px;
+  background: #232B27;
+  box-shadow: 0 68px 0 #232B27;
+}
+.phone::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 136px;
+  width: 3px;
+  height: 70px;
+  border-radius: 0 3px 3px 0;
+  background: #232B27;
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 720 / 1599;
+  border-radius: 35px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.phone-speaker {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: #0D110F;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+  z-index: 4;
+  pointer-events: none;
+}
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  background:
+    radial-gradient(640px 520px at 78% 46%, rgba(75, 107, 90, 0.13) 0%, rgba(247, 244, 238, 0) 70%),
+    radial-gradient(500px 420px at 14% 12%, rgba(176, 141, 87, 0.08) 0%, rgba(247, 244, 238, 0) 72%),
+    var(--bg);
+  padding: 64px 0 78px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 56px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--sage-soft);
+  color: var(--forest);
+  border: 1px solid #CFDAD0;
+  border-radius: 999px;
+  padding: 6px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage);
+  display: inline-block;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(50px, 6.2vw, 76px);
+  line-height: 1.02;
+  color: var(--forest);
+  margin: 22px 0 20px;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--sage);
+}
+.hero-lead {
+  max-width: 540px;
+  margin: 0;
+  color: var(--brown);
+  font-size: clamp(16.5px, 1.5vw, 18.5px);
+  line-height: 1.68;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+.proof-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  max-width: 540px;
+}
+.proof-item strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--forest);
+  margin-bottom: 5px;
+}
+.proof-item span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Hero Paired Phones */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 610px;
+}
+.hero-arch {
+  position: absolute;
+  width: 390px;
+  height: 490px;
+  border-radius: 200px 200px 28px 28px;
+  background: linear-gradient(180deg, #E8EDE7 0%, #EFEAE0 100%);
+  border: 1px solid rgba(30, 53, 43, 0.08);
+  z-index: 0;
+}
+.hero-phone-primary {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  transform: translateX(-46px);
+}
+.hero-phone-secondary {
+  position: absolute;
+  z-index: 1;
+  width: 236px;
+  right: 12px;
+  top: 56%;
+  transform: translateY(-48%) rotate(5deg);
+  opacity: 0.96;
+}
+
+/* Editorial Safety Band */
+.principle-band {
+  background: var(--forest);
+  color: var(--cream);
+  padding: 58px 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(247, 244, 238, 0.08);
+}
+.principle-kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.principle-quote {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--cream);
+  margin: 0 auto 14px;
+  max-width: 780px;
+}
+.principle-sub {
+  margin: 0 auto;
+  max-width: 640px;
+  color: rgba(247, 244, 238, 0.8);
+  font-size: 16px;
+}
+
+/* Alternating Editorial Showcases */
+.showcase {
+  padding: 88px 0;
+}
+.showcase-warm {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+}
+.showcase-grid.reverse .showcase-media { order: -1; }
+
+.chapter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sage);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.chapter-num {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.showcase-copy h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1.1;
+  color: var(--forest);
+  margin: 0 0 16px;
+}
+.showcase-intro {
+  margin: 0 0 24px;
+  color: var(--brown);
+  font-size: 17px;
+  line-height: 1.66;
+}
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+}
+.feature-list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 0 3px var(--sage-soft);
+}
+.safety-rule-callout {
+  margin-top: 22px;
+  padding: 14px 18px;
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--terra);
+  border-radius: 12px;
+  font-size: 14.5px;
+  color: var(--forest);
+}
+.safety-rule-callout strong { font-weight: 700; }
+
+/* Showcase Media Stage */
+.showcase-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.phone-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 44px;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 45%, rgba(75, 107, 90, 0.12) 0%, rgba(231, 236, 231, 0.45) 55%, rgba(247, 244, 238, 0) 100%);
+}
+.showcase-warm .phone-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(30, 53, 43, 0.09) 0%, rgba(247, 244, 238, 0.6) 60%, rgba(241, 236, 227, 0) 100%);
+}
+.screen-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(30, 53, 43, 0.06);
+}
+.screen-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.screen-tab:hover { color: var(--forest); }
+.screen-tab.is-active {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+/* Capabilities & Plans Section */
+.section {
+  padding: 84px 0;
+}
+.section-warm {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 46px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sage);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, 4.5vw, 46px);
+  line-height: 1.12;
+  color: var(--forest);
+  margin: 0;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 34px 32px 30px;
+  box-shadow: 0 4px 18px -6px rgba(30, 53, 43, 0.06);
+}
+.info-card-kicker {
+  margin: 0 0 8px;
+  color: var(--terra);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.info-card h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--forest);
+  margin: 0 0 18px;
+}
+.info-card-alt {
+  background: var(--forest);
+  color: var(--cream);
+  border-color: var(--forest);
+}
+.info-card-alt .info-card-kicker { color: var(--gold); }
+.info-card-alt h3 { color: var(--cream); }
+.info-card-alt .feature-list li { color: rgba(247, 244, 238, 0.9); }
+.info-card-alt .feature-list li::before {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.25);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: grid;
+  gap: 14px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+.faq-item[open] { border-color: var(--line-strong); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  background: var(--forest);
+  color: var(--cream);
+}
+.faq-body {
+  padding: 0 26px 24px;
+  color: var(--brown);
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+.faq-body p { margin: 0; }
+
+/* Educational Notice & Final CTA */
+.notice-card {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--terra);
+  border-radius: 22px;
+  padding: 40px 42px;
+  text-align: center;
+  box-shadow: 0 8px 26px -12px rgba(30, 53, 43, 0.08);
+}
+.notice-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--terra-soft);
+  color: #8E502E;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.notice-card h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.15;
+  color: var(--forest);
+  margin: 0 0 14px;
+}
+.notice-card p {
+  margin: 0 auto;
+  max-width: 720px;
+  color: var(--brown);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.notice-card .hero-actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* Footer */
+footer.site-footer {
+  background: var(--forest);
+  color: rgba(247, 244, 238, 0.84);
+  padding: 34px 0;
+  font-size: 14.5px;
+}
+footer.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cream);
+  font-weight: 500;
+}
+.footer-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: block;
+}
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+footer.site-footer a {
+  color: var(--cream);
+  text-decoration: none;
+}
+footer.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    text-align: center;
+  }
+  .hero-lead { margin: 0 auto; }
+  .hero-actions { justify-content: center; }
+  .proof-bar { margin: 36px auto 0; }
+  .hero-visual { min-height: 540px; }
+  .hero-phone-primary { transform: translateX(-34px); width: 256px; }
+  .hero-phone-secondary { width: 214px; right: auto; left: 54%; }
+  .showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .showcase-grid.reverse .showcase-media { order: 0; }
+  .two-col { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
-  .nav .wrap { flex-wrap: wrap; min-height: 0; padding-top: 14px; padding-bottom: 14px; gap: 12px; }
-  .nav-links { width: 100%; justify-content: space-between; gap: 10px; }
-  .nav-links a { font-size: 14px; }
-  .btn-nav { min-height: 36px; padding: 6px 14px; font-size: 14px; }
-  .brand img { width: 38px; height: 38px; border-radius: 10px; }
-  .wordmark { font-size: 21px; }
-  .hero { padding: 48px 0 56px; }
-  .hero-icon { width: 96px; height: 96px; border-radius: 22px; }
-  .section { padding: 52px 0; }
-  .card, .faq-card { padding: 22px 20px 16px; }
-  .card h3 { font-size: 25px; }
-  .faq-card h3 { font-size: 23px; }
-  .notice { padding: 28px 20px 26px; }
+  .wrap { padding: 0 20px; }
+  .nav .wrap {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .nav-links a { font-size: 12.5px; white-space: nowrap; }
+  .btn-nav { min-height: 34px; padding: 6px 11px; font-size: 12.5px; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .wordmark { font-size: 20px; }
+  .hero { padding: 42px 0 56px; }
+  .hero-visual { min-height: 0; padding-top: 8px; }
+  .hero-arch { width: 300px; height: 380px; }
+  .hero-phone-primary { transform: none; width: 256px; }
+  .hero-phone-secondary { display: none; }
+  .phone { width: 256px; padding: 14px 9px 11px; border-radius: 40px; }
+  .phone-screen { border-radius: 32px; }
+  .proof-bar { gap: 12px; }
+  .proof-item strong { font-size: 26px; }
+  .showcase { padding: 60px 0; }
+  .section { padding: 60px 0; }
+  .phone-stage { padding: 16px 20px; }
+  .info-card { padding: 26px 22px 24px; }
+  .faq-item summary { padding: 18px 20px; font-size: 22px; }
+  .faq-body { padding: 0 20px 20px; }
+  .notice-card { padding: 30px 22px; }
   footer.site-footer .wrap { justify-content: center; text-align: center; }
-  footer.site-footer a:first-child { margin-left: 0; }
 }
-@media (max-width: 380px) {
+@media (max-width: 520px) {
+  .nav-links a:nth-child(1),
+  .nav-links a:nth-child(3) { display: none; }
   .nav-links { gap: 6px; }
-  .nav-links a { font-size: 13px; }
-  .btn-nav { padding: 6px 11px; font-size: 13px; }
 }
-
-</style>
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -231,178 +884,313 @@ footer.site-footer a:hover { text-decoration: underline; text-underline-offset: 
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Meadowkind home">
-      <img src="assets/img/meadowkind-icon.png" width="44" height="44" alt="Meadowkind botanical sprig icon">
+      <img src="assets/img/meadowkind-icon.png" width="40" height="40" alt="Meadowkind botanical sprig icon">
       <span class="wordmark">MEADOWKIND</span>
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#features">Features</a>
+      <a href="#library">Library</a>
+      <a href="#safety">Safety Check</a>
+      <a href="#tools">Tools</a>
       <a href="#faq">FAQ</a>
       <a href="policy/">Privacy Policy</a>
-      <a class="btn btn-nav" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">Google Play</a>
+      <a class="btn btn-nav" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">Get on Google Play</a>
     </nav>
   </div>
 </header>
+
 <main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="hero-head">
-        <img class="hero-icon" src="assets/img/meadowkind-icon.png" width="112" height="112" alt="Meadowkind botanical sprig logo" decoding="async">
-        <span class="pill"><i aria-hidden="true"></i>LIVE ON GOOGLE PLAY</span>
+  <!-- Editorial Botanical Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i aria-hidden="true"></i>Live on Google Play &middot; Adults 18+</span>
+        <h1>Natural wellness,<br><em>backed by clarity.</em></h1>
+        <p class="hero-lead">Meadowkind is an evidence-labeled herbal guide, natural remedies reference, drug-herb interaction checker, and live camera plant scanner for Android (adults 18+).</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">
+            <svg width="15" height="16" viewBox="0 0 15 16" fill="none" aria-hidden="true"><path d="M1.2 1.1C0.9 1.4 0.7 1.9 0.7 2.5V13.5C0.7 14.1 0.9 14.6 1.2 14.9L1.3 15L8.2 8.1V7.9L1.3 1L1.2 1.1Z" fill="currentColor"/><path d="M10.5 10.4L8.2 8.1V7.9L10.5 5.6L10.6 5.7L13.3 7.2C14.1 7.6 14.1 8.4 13.3 8.8L10.6 10.3L10.5 10.4Z" fill="currentColor"/><path d="M10.6 10.3L8.2 8L1.2 14.9C1.5 15.2 1.9 15.2 2.5 14.9L10.6 10.3Z" fill="currentColor"/><path d="M10.6 5.7L2.5 1.1C1.9 0.8 1.5 0.8 1.2 1.1L8.2 8L10.6 5.7Z" fill="currentColor"/></svg>
+            Get on Google Play
+          </a>
+          <a class="btn btn-outline" href="policy/">Privacy Policy</a>
+        </div>
+        <div class="proof-bar" aria-label="Meadowkind library overview">
+          <div class="proof-item">
+            <strong>105</strong>
+            <span>Evidence-labeled herbs &amp; plants</span>
+          </div>
+          <div class="proof-item">
+            <strong>176</strong>
+            <span>Medication &amp; herb safety interactions</span>
+          </div>
+          <div class="proof-item">
+            <strong>54 &amp; 78</strong>
+            <span>Wellness concerns &amp; remedy practices</span>
+          </div>
+        </div>
       </div>
-      <p class="kicker">MEADOWKIND: HERBAL REMEDIES</p>
-      <h1>Meadowkind</h1>
-      <p class="lead">Meadowkind is an evidence-labeled herbal guide, natural remedies reference, drug-herb interaction checker, and live camera plant scanner for Android (adults 18+).</p>
-      <div class="hero-buttons">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">▶ Google Play</a>
-        <a class="btn btn-outline" href="policy/">Privacy Policy</a>
+
+      <div class="hero-visual">
+        <div class="hero-arch" aria-hidden="true"></div>
+        <div class="phone hero-phone-primary">
+          <span class="phone-speaker" aria-hidden="true"></span>
+          <div class="phone-screen">
+            <img src="assets/img/app/chamomile-profile.webp" width="720" height="1599" alt="Meadowkind app showing Chamomile herb profile with evidence label and Check safety button" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+        <div class="phone hero-phone-secondary" aria-hidden="true">
+          <span class="phone-speaker" aria-hidden="true"></span>
+          <div class="phone-screen">
+            <img src="assets/img/app/safety-setup.webp" width="720" height="1599" alt="" loading="eager" decoding="async">
+          </div>
+        </div>
       </div>
     </div>
-    <figure class="hero-shot">
-      <img src="assets/img/screens/screen-01.webp" width="810" height="1440" alt="Meadowkind app screen: Evidence-Labeled Herbal Guide, Chamomile herb profile" decoding="async" fetchpriority="high">
-    </figure>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="screens">
-  <div class="wrap">
-    <h2>Inside Meadowkind</h2>
-    <div class="shots">
-      <figure class="shot">
-        <img src="assets/img/screens/screen-01.webp" width="810" height="1440" alt="Meadowkind app screen: Evidence-Labeled Herbal Guide, Chamomile herb profile" loading="lazy" decoding="async">
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screens/screen-02.webp" width="810" height="1440" alt="Meadowkind app screen: Drug-Herb Interaction Checker, Remedy Safety Check" loading="lazy" decoding="async">
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screens/screen-03.webp" width="810" height="1440" alt="Meadowkind app screen: Live Camera Plant Scanner, Herb &amp; Plant Scanner" loading="lazy" decoding="async">
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screens/screen-04.webp" width="810" height="1440" alt="Meadowkind app screen: Ask Meadow AI Guide" loading="lazy" decoding="async">
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screens/screen-05.webp" width="810" height="1440" alt="Meadowkind app screen: Natural Remedies &amp; Recipes, Natural Recipe Studio" loading="lazy" decoding="async">
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screens/screen-06.webp" width="810" height="1440" alt="Meadowkind app screen: Daily Care Plans &amp; Breathwork, Daily care timeline" loading="lazy" decoding="async">
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screens/screen-07.webp" width="810" height="1440" alt="Meadowkind app screen: Health Connect &amp; Wearables, Health Details" loading="lazy" decoding="async">
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screens/screen-08.webp" width="810" height="1440" alt="Meadowkind app screen: Practitioner Summary Export" loading="lazy" decoding="async">
-      </figure>
+  <!-- Safety Principle Editorial Band -->
+  <section class="principle-band" aria-label="Safety principle">
+    <div class="wrap">
+      <p class="principle-kicker">The Meadowkind Safety Standard</p>
+      <p class="principle-quote">&ldquo;Built on one rule: Unknown does not mean safe.&rdquo;</p>
+      <p class="principle-sub">Every profile separates traditional herbal use from peer-reviewed scientific findings and flags known cautions and unknowns before you try.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="features">
-  <div class="wrap">
-    <p class="eyebrow">FEATURES</p>
-    <h2>What Meadowkind includes</h2>
-    <div class="grid">
-      <article class="card">
-          <h3>Evidence-Labeled Herb &amp; Remedy Library</h3>
-          <ul class="feature-list">
-            <li>105 evidence-labeled herbs and plants with botanical names, plant parts, traditional preparation notes, research summaries, and safety profiles</li>
-            <li>54 wellness concerns and 78 natural remedy practices organized for clear browsing</li>
-            <li>Evidence labels separating traditional herbal use from peer-reviewed scientific findings</li>
-            <li>Historical Herbal Teachings archive comparing classic herbal philosophies with modern evidence</li>
-          </ul>
-      </article>
-      <article class="card">
-          <h3>Herbal Safety Check &amp; Drug-Herb Interaction Checker</h3>
-          <ul class="feature-list">
-            <li>Run an herbal safety check across 176 medication and herb safety interactions</li>
-            <li>Use the drug-herb interaction checker to review known cautions and flagged unknowns</li>
-            <li>Add your medications plus context like pregnancy, breastfeeding, or upcoming surgery</li>
-            <li>Built on one rule: Unknown does not mean safe</li>
-          </ul>
-      </article>
-      <article class="card">
-          <h3>Ask Meadow AI &amp; Live Camera Plant Scanner</h3>
-          <ul class="feature-list">
-            <li>Ask Meadow answers plain-English questions about herbs, natural remedies, and safety notes</li>
-            <li>Short, 2-3 sentence citation-backed answers grounded in the Meadowkind herbal guide</li>
-            <li>Use your camera as a plant identifier and herb scanner for leaves, flowers, and medicinal plants</li>
-            <li>Cross-check scanned plants against the Meadowkind herb library with safety notes and lookalike awareness</li>
-          </ul>
-      </article>
-      <article class="card">
-          <h3>Wellness, Recipes &amp; Daily Care Plans</h3>
-          <ul class="feature-list">
-            <li>Natural Recipe Studio: herbal teas, infusions, plant-based meals, and natural skincare</li>
-            <li>Daily Care Plans: organize everyday herbal routines, focus, hydration, and wellness notes</li>
-            <li>Guided Breathwork &amp; Meditations: calm audio and breathing sessions for daily balance</li>
-            <li>Practitioner Summary: export your herbs, medications, and wellness notes for your clinician or pharmacist</li>
-          </ul>
-      </article>
-      <article class="card">
-          <h3>Android Wearables &amp; Health Connect Sync</h3>
+  <!-- Showcase 01: Evidence-Labeled Herb & Remedy Library -->
+  <section class="showcase" id="library">
+    <div class="wrap showcase-grid">
+      <div class="showcase-copy">
+        <p class="chapter-tag"><span class="chapter-num">01</span> Botanical Reference</p>
+        <h2>Evidence-Labeled Herb &amp; Remedy Library</h2>
+        <p class="showcase-intro">Browse botanical profiles organized for clarity, with traditional context and modern research clearly separated on every page.</p>
+        <ul class="feature-list">
+          <li>105 evidence-labeled herbs and plants with botanical names, plant parts, traditional preparation notes, research summaries, and safety profiles</li>
+          <li>54 wellness concerns and 78 natural remedy practices organized for clear browsing</li>
+          <li>Evidence labels separating traditional herbal use from peer-reviewed scientific findings</li>
+          <li>Historical Herbal Teachings archive comparing classic herbal philosophies with modern evidence</li>
+        </ul>
+      </div>
+      <div class="showcase-media">
+        <div class="phone-stage">
+          <div class="phone">
+            <span class="phone-speaker" aria-hidden="true"></span>
+            <div class="phone-screen">
+              <img src="assets/img/app/library-hub.webp" width="720" height="1599" alt="Meadowkind Herb and Plant Library hub with Safety Check, Natural Recipe Studio, Breathing Exercises, Plant Scanner, and Personal Care Plan" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase 02: Herbal Safety Check & Drug-Herb Interaction Checker -->
+  <section class="showcase showcase-warm" id="safety">
+    <div class="wrap showcase-grid reverse">
+      <div class="showcase-copy">
+        <p class="chapter-tag"><span class="chapter-num">02</span> Safety First</p>
+        <h2>Herbal Safety Check &amp; Drug-Herb Interaction Checker</h2>
+        <p class="showcase-intro">Check an herb, tea, or botanical supplement against your medications and personal context before you try it.</p>
+        <ul class="feature-list">
+          <li>Run an herbal safety check across 176 medication and herb safety interactions</li>
+          <li>Use the drug-herb interaction checker to review known cautions and flagged unknowns</li>
+          <li>Add your medications plus context like pregnancy, breastfeeding, or upcoming surgery</li>
+          <li>Core Herb &amp; Plant Library and single-herb Remedy Safety Checks stay free</li>
+        </ul>
+        <div class="safety-rule-callout">
+          <strong>Built on one rule:</strong> Unknown does not mean safe. Review flagged cautions with a licensed clinician or pharmacist.
+        </div>
+      </div>
+      <div class="showcase-media">
+        <div class="phone-stage">
+          <div class="phone">
+            <span class="phone-speaker" aria-hidden="true"></span>
+            <div class="phone-screen">
+              <img src="assets/img/app/safety-review.webp" width="720" height="1599" alt="Meadowkind Remedy Safety Check reviewing Chamomile compared with Warfarin, contraindications, pregnancy notes, and evidence quality" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase 03: Ask Meadow AI & Live Camera Plant Scanner -->
+  <section class="showcase" id="tools">
+    <div class="wrap showcase-grid">
+      <div class="showcase-copy">
+        <p class="chapter-tag"><span class="chapter-num">03</span> Guided Discovery</p>
+        <h2>Ask Meadow AI &amp; Live Camera Plant Scanner</h2>
+        <p class="showcase-intro">Get concise, citation-backed answers in plain English or point your camera to identify leaves, flowers, and medicinal plants.</p>
+        <ul class="feature-list">
+          <li>Ask Meadow answers plain-English questions about herbs, natural remedies, and safety notes</li>
+          <li>Short, 2-3 sentence citation-backed answers grounded in the Meadowkind herbal guide</li>
+          <li>Use your camera as a plant identifier and herb scanner for leaves, flowers, and medicinal plants</li>
+          <li>Cross-check scanned plants against the Meadowkind herb library with safety notes and lookalike awareness</li>
+        </ul>
+      </div>
+      <div class="showcase-media">
+        <div class="phone-stage">
+          <div class="phone">
+            <span class="phone-speaker" aria-hidden="true"></span>
+            <div class="phone-screen">
+              <img id="tools-screen" src="assets/img/app/plant-scanner.webp" width="720" height="1599" alt="Meadowkind Herb and Plant Scanner identifying Rosemary with botanical details and safety notice" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="screen-switcher" role="tablist" aria-label="Switch Guided Discovery screen">
+          <button type="button" class="screen-tab is-active" role="tab" aria-selected="true" data-target="tools-screen" data-src="assets/img/app/plant-scanner.webp" data-alt="Meadowkind Herb and Plant Scanner identifying Rosemary with botanical details and safety notice">Live Plant Scanner</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-target="tools-screen" data-src="assets/img/app/ask-meadow.webp" data-alt="Ask Meadow AI answering a question about ginger with clinical research notes, app links, and sources">Ask Meadow AI</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase 04: Daily Care Plans, Natural Recipes & Breathwork -->
+  <section class="showcase showcase-warm" id="daily-care">
+    <div class="wrap showcase-grid reverse">
+      <div class="showcase-copy">
+        <p class="chapter-tag"><span class="chapter-num">04</span> Everyday Rituals</p>
+        <h2>Daily Care Plans, Recipes &amp; Practitioner Summary</h2>
+        <p class="showcase-intro">Turn research into gentle daily rhythms, practical kitchen infusions, and organized notes you can bring to your next appointment.</p>
+        <ul class="feature-list">
+          <li>Natural Recipe Studio: herbal teas, infusions, plant-based meals, and natural skincare</li>
+          <li>Daily Care Plans: organize everyday herbal routines, focus, hydration, and wellness notes</li>
+          <li>Guided Breathwork &amp; Meditations: calm audio and breathing sessions for daily balance</li>
+          <li>Practitioner Summary: export your herbs, medications, and wellness notes for your clinician or pharmacist</li>
+        </ul>
+      </div>
+      <div class="showcase-media">
+        <div class="phone-stage">
+          <div class="phone">
+            <span class="phone-speaker" aria-hidden="true"></span>
+            <div class="phone-screen">
+              <img id="care-screen" src="assets/img/app/care-plan.webp" width="720" height="1599" alt="Meadowkind Personal Care Plan showing morning herbal tea, midday breathing reset, evening chamomile ritual, and practitioner check-in" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="screen-switcher" role="tablist" aria-label="Switch Everyday Rituals screen">
+          <button type="button" class="screen-tab is-active" role="tab" aria-selected="true" data-target="care-screen" data-src="assets/img/app/care-plan.webp" data-alt="Meadowkind Personal Care Plan showing morning herbal tea, midday breathing reset, evening chamomile ritual, and practitioner check-in">Daily Care Plan</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-target="care-screen" data-src="assets/img/app/recipe-studio.webp" data-alt="Meadowkind Natural Recipe Studio showing herbal teas including Fresh Ginger and Lemon Tea and Chamomile Evening Infusion">Natural Recipe Studio</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wearables & Membership -->
+  <section class="section" id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sync &amp; Membership</p>
+        <h2>Optional Wearables &amp; Transparent Access</h2>
+      </div>
+      <div class="two-col">
+        <article class="info-card">
+          <p class="info-card-kicker">Android Wearables &amp; Health Connect</p>
+          <h3>Private, Optional Sync</h3>
           <ul class="feature-list">
             <li>Optionally sync with Android Health Connect, Samsung Galaxy Watch, or Bluetooth LE wellness bands</li>
             <li>View sleep, steps, heart rate, HRV, and SpO2 alongside 7-day wellness trends</li>
             <li>Sync runs only with your permission</li>
             <li>Wellness data is never sold or used for ads</li>
           </ul>
-      </article>
-      <article class="card">
-          <h3>Free Tier &amp; Meadowkind+</h3>
+        </article>
+        <article class="info-card info-card-alt">
+          <p class="info-card-kicker">Free Tier &amp; Meadowkind+</p>
+          <h3>Start Free, Expand Anytime</h3>
           <ul class="feature-list">
             <li>Start free with the core herbal guide, single-herb Remedy Safety Checks, basic journaling, guided breathing, and starter Ask Meadow questions and plant scans</li>
             <li>Meadowkind+ is a monthly or annual subscription, with a 7-day free trial on the annual plan</li>
             <li>Local pricing is shown on Google Play before purchase</li>
             <li>Meadowkind+ adds expanded Ask Meadow questions, more plant scans, saved multi-herb checks, and full library tools</li>
           </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt" id="faq">
-  <div class="wrap">
-    <p class="eyebrow">FAQ</p>
-    <h2>Meadowkind questions</h2>
-    <div class="faq-list">
-      <article class="faq-card">
-          <h3>What is Meadowkind?</h3>
-          <p>Meadowkind is an evidence-labeled herbal guide, natural remedies reference, drug-herb interaction checker, and live camera plant scanner for Android (adults 18+).</p>
-      </article>
-      <article class="faq-card">
-          <h3>How does Meadowkind check herb and medication interactions?</h3>
-          <p>Before trying an herb, tea, or botanical supplement, you can run an herbal safety check across 176 medication and herb safety interactions. The drug-herb interaction checker reviews known cautions and flagged unknowns, and you can add your medications plus context like pregnancy, breastfeeding, or upcoming surgery. It is built on one rule: Unknown does not mean safe.</p>
-      </article>
-      <article class="faq-card">
-          <h3>Is the Remedy Safety Check free?</h3>
-          <p>Yes. The core Herb &amp; Plant Library and single-herb Remedy Safety Checks stay free.</p>
-      </article>
-      <article class="faq-card">
-          <h3>Does Meadowkind work with Samsung Galaxy Watch and Health Connect?</h3>
-          <p>Yes, optionally. Meadowkind can sync with Android Health Connect, Samsung Galaxy Watch, or Bluetooth LE wellness bands to view sleep, steps, heart rate, HRV, and SpO2 alongside 7-day wellness trends. Sync runs only with your permission; wellness data is never sold or used for ads.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="notice">
-      <h2>Important Educational Notice (Adults 18+)</h2>
-      <p>Meadowkind is an educational wellness reference for adults 18+, not a medical device or clinical service. It does not provide medical advice, clinical evaluation, or therapeutic care, and does not replace a licensed physician or pharmacist. Consult a qualified healthcare professional before starting any herb, supplement, or natural remedy, especially if you take medication, are pregnant, breastfeeding, managing a health condition, or preparing for surgery.</p>
-      <div class="hero-buttons">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">▶ Google Play</a>
-        <a class="btn btn-outline" href="policy/">Privacy Policy</a>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-warm" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Meadowkind Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span>What is Meadowkind?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">
+            <p>Meadowkind is an evidence-labeled herbal guide, natural remedies reference, drug-herb interaction checker, and live camera plant scanner for Android (adults 18+).</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>How does Meadowkind check herb and medication interactions?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">
+            <p>Before trying an herb, tea, or botanical supplement, you can run an herbal safety check across 176 medication and herb safety interactions. The drug-herb interaction checker reviews known cautions and flagged unknowns, and you can add your medications plus context like pregnancy, breastfeeding, or upcoming surgery. It is built on one rule: Unknown does not mean safe.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Is the Remedy Safety Check free?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">
+            <p>Yes. The core Herb &amp; Plant Library and single-herb Remedy Safety Checks stay free.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Does Meadowkind work with Samsung Galaxy Watch and Health Connect?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">
+            <p>Yes, optionally. Meadowkind can sync with Android Health Connect, Samsung Galaxy Watch, or Bluetooth LE wellness bands to view sleep, steps, heart rate, HRV, and SpO2 alongside 7-day wellness trends. Sync runs only with your permission; wellness data is never sold or used for ads.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Educational Notice & Final CTA -->
+  <section class="section">
+    <div class="wrap">
+      <div class="notice-card">
+        <span class="notice-tag">Adults 18+ &middot; Educational Reference</span>
+        <h2>Important Educational Notice (Adults 18+)</h2>
+        <p>Meadowkind is an educational wellness reference for adults 18+, not a medical device or clinical service. It does not provide medical advice, clinical evaluation, or therapeutic care, and does not replace a licensed physician or pharmacist. Consult a qualified healthcare professional before starting any herb, supplement, or natural remedy, especially if you take medication, are pregnant, breastfeeding, managing a health condition, or preparing for surgery.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">
+            <svg width="15" height="16" viewBox="0 0 15 16" fill="none" aria-hidden="true"><path d="M1.2 1.1C0.9 1.4 0.7 1.9 0.7 2.5V13.5C0.7 14.1 0.9 14.6 1.2 14.9L1.3 15L8.2 8.1V7.9L1.3 1L1.2 1.1Z" fill="currentColor"/><path d="M10.5 10.4L8.2 8.1V7.9L10.5 5.6L10.6 5.7L13.3 7.2C14.1 7.6 14.1 8.4 13.3 8.8L10.6 10.3L10.5 10.4Z" fill="currentColor"/><path d="M10.6 10.3L8.2 8L1.2 14.9C1.5 15.2 1.9 15.2 2.5 14.9L10.6 10.3Z" fill="currentColor"/><path d="M10.6 5.7L2.5 1.1C1.9 0.8 1.5 0.8 1.2 1.1L8.2 8L10.6 5.7Z" fill="currentColor"/></svg>
+            Get on Google Play
+          </a>
+          <a class="btn btn-outline" href="policy/">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; 2026 Meadowkind &middot; Operated by Rocko Development LLC</span>
-    <span><a href="policy/">Privacy Policy</a><a href="mailto:contact@rockodevelopment.com">Contact</a></span>
+    <span class="footer-brand">
+      <img src="assets/img/meadowkind-icon.png" width="28" height="28" alt="">
+      <span>&copy; 2026 Meadowkind &middot; Operated by Rocko Development LLC</span>
+    </span>
+    <span class="footer-links">
+      <a href="policy/">Privacy Policy</a>
+      <a href="mailto:contact@rockodevelopment.com">Contact</a>
+    </span>
   </div>
 </footer>
+
+<script>
+document.querySelectorAll('.screen-switcher').forEach(function (group) {
+  group.addEventListener('click', function (e) {
+    var btn = e.target.closest('.screen-tab');
+    if (!btn) return;
+    var target = document.getElementById(btn.dataset.target);
+    if (!target) return;
+    group.querySelectorAll('.screen-tab').forEach(function (b) {
+      var active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    target.src = btn.dataset.src;
+    target.alt = btn.dataset.alt;
+  });
+});
+</script>
 </body>
 </html>
