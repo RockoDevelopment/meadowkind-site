@@ -1,0 +1,31 @@
+# Meadowkind
+
+> Meadowkind is an evidence-labeled herbal guide, natural remedies reference, drug-herb interaction checker, and live camera plant scanner for Android (adults 18+). Meadowkind is made by Rocko Development LLC, Fort Worth, Texas.
+
+Official website: https://meadowkind.health/
+Developer: Rocko Development LLC, https://rockodevelopment.com/
+Google Play: https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind
+Contact: contact@rockodevelopment.com
+
+## What Meadowkind includes
+
+- 105 evidence-labeled herbs and plants with botanical names, plant parts, traditional preparation notes, research summaries, and safety profiles
+- 54 wellness concerns and 78 natural remedy practices organized for clear browsing
+- Evidence labels separating traditional herbal use from peer-reviewed scientific findings
+- An herbal safety check across 176 medication and herb safety interactions, with a drug-herb interaction checker that reviews known cautions and flagged unknowns. Built on one rule: Unknown does not mean safe.
+- Ask Meadow AI answers plain-English questions about herbs, natural remedies, and safety notes
+- A live camera plant scanner for leaves, flowers, and medicinal plants
+- Natural Recipe Studio, Daily Care Plans, Guided Breathwork & Meditations, and Practitioner Summary
+- Optional sync with Android Health Connect, Samsung Galaxy Watch, or Bluetooth LE wellness bands
+- The core Herb & Plant Library and single-herb Remedy Safety Checks stay free. Meadowkind+ is a monthly or annual subscription, with a 7-day free trial on the annual plan.
+
+## Important educational notice (adults 18+)
+
+Meadowkind is an educational wellness reference for adults 18+, not a medical device or clinical service. It does not provide medical advice, clinical evaluation, or therapeutic care, and does not replace a licensed physician or pharmacist.
+
+## Links
+
+- [Meadowkind product page](https://meadowkind.health/)
+- [Meadowkind Privacy Policy and Terms of Use](https://meadowkind.health/policy/)
+- [Meadowkind on Google Play](https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind)
+- [Rocko Development LLC](https://rockodevelopment.com/)
