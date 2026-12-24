@@ -23,6 +23,13 @@ Contact: contact@rockodevelopment.com
 
 Meadowkind is an educational wellness reference for adults 18+, not a medical device or clinical service. It does not provide medical advice, clinical evaluation, or therapeutic care, and does not replace a licensed physician or pharmacist.
 
+## Educational guides
+
+- [Drug-Herb Interaction Checker](https://meadowkind.health/drug-herb-interaction-checker/): Meadowkind's drug-herb interaction checker and herb interaction checker, running an herbal safety check across 176 medication and herb safety interactions with medications and context like pregnancy, breastfeeding, or upcoming surgery. Built on one rule: Unknown does not mean safe.
+- [Evidence-Labeled Herbs](https://meadowkind.health/evidence-labeled-herbs/): Meadowkind's evidence-labeled herbal guide with 105 evidence-labeled herbs and plants, botanical names, plant parts, traditional preparation notes, research summaries, safety profiles, and the Historical Herbal Teachings archive.
+- [Natural Herbal Remedies Guide](https://meadowkind.health/natural-herbal-remedies-guide/): 54 wellness concerns and 78 natural remedy practices organized for clear browsing, with Natural Recipe Studio, Daily Care Plans, Guided Breathwork & Meditations, and Practitioner Summary.
+- [Medicinal Plant Scanner](https://meadowkind.health/medicinal-plant-scanner/): Live camera plant scanner and medicinal plant identifier for leaves, flowers, and medicinal plants, with cross-checks against the Meadowkind herb library, safety notes, and lookalike awareness.
+
 ## Links
 
 - [Meadowkind product page](https://meadowkind.health/)

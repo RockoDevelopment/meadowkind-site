@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E352B">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Meadowkind is an evidence-labeled herbal guide with 105 evidence-labeled herbs and plants, botanical names, traditional preparation notes, research summaries, and safety profiles, for adults 18+.">
+  <title>Evidence-Labeled Herbs: Herbal Guide for Android | Meadowkind</title>
+  <link rel="canonical" href="https://meadowkind.health/evidence-labeled-herbs/">
+  <meta property="og:title" content="Evidence-Labeled Herbs: Herbal Guide for Android | Meadowkind">
+  <meta property="og:description" content="Meadowkind is an evidence-labeled herbal guide with 105 evidence-labeled herbs and plants, botanical names, traditional preparation notes, research summaries, and safety profiles, for adults 18+.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://meadowkind.health/evidence-labeled-herbs/">
+  <meta property="og:image" content="https://meadowkind.health/assets/img/meadowkind-icon.png">
+  <meta property="og:site_name" content="Meadowkind">
+  <link rel="icon" href="../assets/img/meadowkind-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+:root {
+  --bg: #F7F4EE;
+  --bg-warm: #F1ECE3;
+  --card: #FFFFFF;
+  --card-soft: #FBF9F5;
+  --line: #E4DDD0;
+  --line-strong: #D3CBB9;
+  --forest: #1E352B;
+  --forest-2: #2A4739;
+  --forest-deep: #15261F;
+  --sage: #4B6B5A;
+  --sage-soft: #E7ECE7;
+  --gold: #B08D57;
+  --terra: #B8734B;
+  --terra-soft: #F4E7DE;
+  --ink: #2B2A26;
+  --brown: #575046;
+  --muted: #7C7468;
+  --cream: #F7F4EE;
+  --serif: 'Cormorant Garamond', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--forest); }
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 max(24px, env(safe-area-inset-left, 0px));
+}
+
+/* Header */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(30, 53, 43, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(247, 244, 238, 0.12);
+  color: var(--cream);
+}
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 74px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+.brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: block;
+  border: 1px solid rgba(247, 244, 238, 0.22);
+}
+.wordmark {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.nav-links a {
+  color: rgba(247, 244, 238, 0.88);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.18s ease;
+}
+.nav-links a:hover { color: #FFFFFF; }
+.nav-links a.btn { color: var(--forest); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary {
+  background: var(--forest);
+  color: var(--cream);
+  border-color: var(--forest);
+  box-shadow: 0 8px 20px -8px rgba(30, 53, 43, 0.45);
+}
+.btn-primary:hover {
+  background: var(--forest-2);
+  border-color: var(--forest-2);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--forest);
+  border-color: rgba(30, 53, 43, 0.34);
+}
+.btn-outline:hover {
+  background: var(--sage-soft);
+  border-color: var(--forest);
+}
+.btn-nav {
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 14px;
+  background: var(--cream);
+  color: var(--forest);
+  border-color: var(--cream);
+}
+.btn-nav:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+/* Realistic Smartphone Frame */
+.phone {
+  position: relative;
+  width: 286px;
+  flex-shrink: 0;
+  padding: 16px 10px 12px;
+  border-radius: 44px;
+  background: linear-gradient(155deg, #2B342F 0%, #141916 52%, #1E2521 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 0 0 1px rgba(18, 28, 23, 0.65),
+    0 34px 68px -16px rgba(22, 40, 31, 0.32),
+    0 14px 26px -10px rgba(22, 40, 31, 0.18);
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 108px;
+  width: 3px;
+  height: 54px;
+  border-radius: 3px 0 0 3px;
+  background: #232B27;
+  box-shadow: 0 68px 0 #232B27;
+}
+.phone::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 136px;
+  width: 3px;
+  height: 70px;
+  border-radius: 0 3px 3px 0;
+  background: #232B27;
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 720 / 1599;
+  border-radius: 35px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.phone-speaker {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: #0D110F;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+  z-index: 4;
+  pointer-events: none;
+}
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  background:
+    radial-gradient(640px 520px at 78% 46%, rgba(75, 107, 90, 0.13) 0%, rgba(247, 244, 238, 0) 70%),
+    radial-gradient(500px 420px at 14% 12%, rgba(176, 141, 87, 0.08) 0%, rgba(247, 244, 238, 0) 72%),
+    var(--bg);
+  padding: 64px 0 78px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 56px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--sage-soft);
+  color: var(--forest);
+  border: 1px solid #CFDAD0;
+  border-radius: 999px;
+  padding: 6px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage);
+  display: inline-block;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(50px, 6.2vw, 76px);
+  line-height: 1.02;
+  color: var(--forest);
+  margin: 22px 0 20px;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--sage);
+}
+.hero-lead {
+  max-width: 540px;
+  margin: 0;
+  color: var(--brown);
+  font-size: clamp(16.5px, 1.5vw, 18.5px);
+  line-height: 1.68;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+.proof-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  max-width: 540px;
+}
+.proof-item strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--forest);
+  margin-bottom: 5px;
+}
+.proof-item span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Hero Paired Phones */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 610px;
+}
+.hero-arch {
+  position: absolute;
+  width: 390px;
+  height: 490px;
+  border-radius: 200px 200px 28px 28px;
+  background: linear-gradient(180deg, #E8EDE7 0%, #EFEAE0 100%);
+  border: 1px solid rgba(30, 53, 43, 0.08);
+  z-index: 0;
+}
+.hero-phone-primary {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  transform: translateX(-46px);
+}
+.hero-phone-secondary {
+  position: absolute;
+  z-index: 1;
+  width: 236px;
+  right: 12px;
+  top: 56%;
+  transform: translateY(-48%) rotate(5deg);
+  opacity: 0.96;
+}
+
+/* Editorial Safety Band */
+.principle-band {
+  background: var(--forest);
+  color: var(--cream);
+  padding: 58px 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(247, 244, 238, 0.08);
+}
+.principle-kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.principle-quote {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--cream);
+  margin: 0 auto 14px;
+  max-width: 780px;
+}
+.principle-sub {
+  margin: 0 auto;
+  max-width: 640px;
+  color: rgba(247, 244, 238, 0.8);
+  font-size: 16px;
+}
+
+/* Alternating Editorial Showcases */
+.showcase {
+  padding: 88px 0;
+}
+.showcase-warm {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+}
+.showcase-grid.reverse .showcase-media { order: -1; }
+
+.chapter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sage);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.chapter-num {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.showcase-copy h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1.1;
+  color: var(--forest);
+  margin: 0 0 16px;
+}
+.showcase-intro {
+  margin: 0 0 24px;
+  color: var(--brown);
+  font-size: 17px;
+  line-height: 1.66;
+}
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+}
+.feature-list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 0 3px var(--sage-soft);
+}
+.safety-rule-callout {
+  margin-top: 22px;
+  padding: 14px 18px;
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--terra);
+  border-radius: 12px;
+  font-size: 14.5px;
+  color: var(--forest);
+}
+.safety-rule-callout strong { font-weight: 700; }
+
+/* Showcase Media Stage */
+.showcase-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.phone-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 44px;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 45%, rgba(75, 107, 90, 0.12) 0%, rgba(231, 236, 231, 0.45) 55%, rgba(247, 244, 238, 0) 100%);
+}
+.showcase-warm .phone-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(30, 53, 43, 0.09) 0%, rgba(247, 244, 238, 0.6) 60%, rgba(241, 236, 227, 0) 100%);
+}
+.screen-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(30, 53, 43, 0.06);
+}
+.screen-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.screen-tab:hover { color: var(--forest); }
+.screen-tab.is-active {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+/* Capabilities & Plans Section */
+.section {
+  padding: 84px 0;
+}
+.section-warm {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 46px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sage);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, 4.5vw, 46px);
+  line-height: 1.12;
+  color: var(--forest);
+  margin: 0;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 34px 32px 30px;
+  box-shadow: 0 4px 18px -6px rgba(30, 53, 43, 0.06);
+}
+.info-card-kicker {
+  margin: 0 0 8px;
+  color: var(--terra);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.info-card h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--forest);
+  margin: 0 0 18px;
+}
+.info-card-alt {
+  background: var(--forest);
+  color: var(--cream);
+  border-color: var(--forest);
+}
+.info-card-alt .info-card-kicker { color: var(--gold); }
+.info-card-alt h3 { color: var(--cream); }
+.info-card-alt .feature-list li { color: rgba(247, 244, 238, 0.9); }
+.info-card-alt .feature-list li::before {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.25);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: grid;
+  gap: 14px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+.faq-item[open] { border-color: var(--line-strong); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  background: var(--forest);
+  color: var(--cream);
+}
+.faq-body {
+  padding: 0 26px 24px;
+  color: var(--brown);
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+.faq-body p { margin: 0; }
+
+/* Educational Notice & Final CTA */
+.notice-card {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--terra);
+  border-radius: 22px;
+  padding: 40px 42px;
+  text-align: center;
+  box-shadow: 0 8px 26px -12px rgba(30, 53, 43, 0.08);
+}
+.notice-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--terra-soft);
+  color: #8E502E;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.notice-card h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.15;
+  color: var(--forest);
+  margin: 0 0 14px;
+}
+.notice-card p {
+  margin: 0 auto;
+  max-width: 720px;
+  color: var(--brown);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.notice-card .hero-actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* Footer */
+footer.site-footer {
+  background: var(--forest);
+  color: rgba(247, 244, 238, 0.84);
+  padding: 34px 0;
+  font-size: 14.5px;
+}
+footer.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cream);
+  font-weight: 500;
+}
+.footer-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: block;
+}
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+footer.site-footer a {
+  color: var(--cream);
+  text-decoration: none;
+}
+footer.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    text-align: center;
+  }
+  .hero-lead { margin: 0 auto; }
+  .hero-actions { justify-content: center; }
+  .proof-bar { margin: 36px auto 0; }
+  .hero-visual { min-height: 540px; }
+  .hero-phone-primary { transform: translateX(-34px); width: 256px; }
+  .hero-phone-secondary { width: 214px; right: auto; left: 54%; }
+  .showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .showcase-grid.reverse .showcase-media { order: 0; }
+  .two-col { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 20px; }
+  .nav .wrap {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .nav-links a { font-size: 12.5px; white-space: nowrap; }
+  .btn-nav { min-height: 34px; padding: 6px 11px; font-size: 12.5px; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .wordmark { font-size: 20px; }
+  .hero { padding: 42px 0 56px; }
+  .hero-visual { min-height: 0; padding-top: 8px; }
+  .hero-arch { width: 300px; height: 380px; }
+  .hero-phone-primary { transform: none; width: 256px; }
+  .hero-phone-secondary { display: none; }
+  .phone { width: 256px; padding: 14px 9px 11px; border-radius: 40px; }
+  .phone-screen { border-radius: 32px; }
+  .proof-bar { gap: 12px; }
+  .proof-item strong { font-size: 26px; }
+  .showcase { padding: 60px 0; }
+  .section { padding: 60px 0; }
+  .phone-stage { padding: 16px 20px; }
+  .info-card { padding: 26px 22px 24px; }
+  .faq-item summary { padding: 18px 20px; font-size: 22px; }
+  .faq-body { padding: 0 20px 20px; }
+  .notice-card { padding: 30px 22px; }
+  footer.site-footer .wrap { justify-content: center; text-align: center; }
+}
+@media (max-width: 520px) {
+  .nav-links a:nth-child(1),
+  .nav-links a:nth-child(3) { display: none; }
+  .nav-links { gap: 6px; }
+}
+  
+/* Hub pages */
+.hub-hero { padding: 34px 0 72px; }
+.breadcrumb { padding: 18px 0 0; font-size: 13.5px; color: var(--muted); }
+.breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumb li + li::before { content: "/"; margin-right: 8px; color: var(--line-strong); }
+.breadcrumb a { color: var(--sage); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.hub-hero .hero-lead { margin-bottom: 0; }
+.hub-section h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 3.6vw, 40px); line-height: 1.12; color: var(--forest); margin: 0 0 20px; }
+.hub-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.guides-row { padding: 34px 0; border-top: 1px solid var(--line); }
+.guides-row .wrap, .more-guides .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 26px; }
+.guides-label { color: var(--sage); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.guides-row a { color: var(--forest); font-size: 14.5px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.guides-row a:hover { border-bottom-color: var(--forest); }
+.more-guides { background: var(--bg-warm); border-top: 1px solid var(--line); padding: 30px 0; }
+.more-guides a { color: var(--forest); font-size: 14.5px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.more-guides a:hover { border-bottom-color: var(--forest); }
+footer.site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+@media (max-width: 980px) { .hub-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .hub-hero { padding: 22px 0 52px; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://meadowkind.health/evidence-labeled-herbs/",
+      "url": "https://meadowkind.health/evidence-labeled-herbs/",
+      "name": "Evidence-Labeled Herbs: Herbal Guide for Android | Meadowkind",
+      "description": "Meadowkind is an evidence-labeled herbal guide with 105 evidence-labeled herbs and plants, botanical names, traditional preparation notes, research summaries, and safety profiles, for adults 18+.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Meadowkind",
+        "url": "https://meadowkind.health/"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://meadowkind.health/assets/img/app/chamomile-profile.webp"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Rocko Development LLC",
+        "url": "https://rockodevelopment.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Meadowkind",
+          "item": "https://meadowkind.health/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Evidence-Labeled Herbs",
+          "item": "https://meadowkind.health/evidence-labeled-herbs/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are evidence-labeled herbs in Meadowkind?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meadowkind includes 105 evidence-labeled herbs and plants with botanical names, plant parts, traditional preparation notes, research summaries, and safety profiles. Evidence labels separate traditional herbal use from peer-reviewed scientific findings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Meadowkind separate traditional use from scientific evidence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every profile separates traditional herbal use from peer-reviewed scientific findings and flags known cautions and unknowns before you try."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Historical Herbal Teachings archive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Historical Herbal Teachings archive compares classic herbal philosophies with modern evidence."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Meadowkind home">
+      <img src="../assets/img/meadowkind-icon.png" width="40" height="40" alt="Meadowkind botanical sprig icon">
+      <span class="wordmark">MEADOWKIND</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#library">Library</a>
+      <a href="../#safety">Safety Check</a>
+      <a href="../#tools">Tools</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../policy/">Privacy Policy</a>
+      <a class="btn btn-nav" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">Get on Google Play</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="wrap">
+      <ol>
+        <li><a href="../">Meadowkind</a></li>
+        <li aria-current="page">Evidence-Labeled Herbs</li>
+      </ol>
+    </div>
+  </nav>
+  <section class="hero hub-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="chapter-tag"><span>Educational Guide</span> &middot; Botanical Reference</p>
+        <h1>Evidence-Labeled <em>Herbs</em></h1>
+        <p class="hero-lead">Browse botanical profiles organized for clarity, with traditional context and modern research clearly separated on every page.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">
+            <svg width="15" height="16" viewBox="0 0 15 16" fill="none" aria-hidden="true"><path d="M1.2 1.1C0.9 1.4 0.7 1.9 0.7 2.5V13.5C0.7 14.1 0.9 14.6 1.2 14.9L1.3 15L8.2 8.1V7.9L1.3 1L1.2 1.1Z" fill="currentColor"/><path d="M10.5 10.4L8.2 8.1V7.9L10.5 5.6L10.6 5.7L13.3 7.2C14.1 7.6 14.1 8.4 13.3 8.8L10.6 10.3L10.5 10.4Z" fill="currentColor"/><path d="M10.6 10.3L8.2 8L1.2 14.9C1.5 15.2 1.9 15.2 2.5 14.9L10.6 10.3Z" fill="currentColor"/><path d="M10.6 5.7L2.5 1.1C1.9 0.8 1.5 0.8 1.2 1.1L8.2 8L10.6 5.7Z" fill="currentColor"/></svg>
+            Get on Google Play
+          </a>
+          <a class="btn btn-outline" href="../">Meadowkind Home</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-arch" aria-hidden="true"></div>
+        <div class="phone hero-phone-primary" style="transform: none;">
+          <span class="phone-speaker" aria-hidden="true"></span>
+          <div class="phone-screen">
+            <img src="../assets/img/app/chamomile-profile.webp" width="720" height="1599" alt="Meadowkind app showing Chamomile herb profile with evidence label and Check safety button" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hub-section">
+    <div class="wrap">
+      <div style="max-width: 820px; margin: 0 auto;">
+        <h2>Inside the herbal guide</h2>
+        <ul class="feature-list">
+            <li>105 evidence-labeled herbs and plants with botanical names, plant parts, traditional preparation notes, research summaries, and safety profiles</li>
+            <li>Evidence labels separating traditional herbal use from peer-reviewed scientific findings</li>
+            <li>Historical Herbal Teachings archive comparing classic herbal philosophies with modern evidence</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hub-section section-warm">
+    <div class="wrap">
+      <div style="max-width: 820px; margin: 0 auto;">
+        <h2>Browse by concern or practice</h2>
+        <ul class="feature-list">
+            <li>54 wellness concerns and 78 natural remedy practices organized for clear browsing</li>
+            <li>Every profile separates traditional herbal use from peer-reviewed scientific findings and flags known cautions and unknowns before you try</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-warm" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Evidence-Labeled Herbs Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span>What are evidence-labeled herbs in Meadowkind?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">
+            <p>Meadowkind includes 105 evidence-labeled herbs and plants with botanical names, plant parts, traditional preparation notes, research summaries, and safety profiles. Evidence labels separate traditional herbal use from peer-reviewed scientific findings.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>How does Meadowkind separate traditional use from scientific evidence?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">
+            <p>Every profile separates traditional herbal use from peer-reviewed scientific findings and flags known cautions and unknowns before you try.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>What is the Historical Herbal Teachings archive?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-body">
+            <p>The Historical Herbal Teachings archive compares classic herbal philosophies with modern evidence.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="notice-card">
+        <span class="notice-tag">Adults 18+ &middot; Educational Reference</span>
+        <h2>Important Educational Notice (Adults 18+)</h2>
+        <p>Meadowkind is an educational wellness reference for adults 18+, not a medical device or clinical service. It does not provide medical advice, clinical evaluation, or therapeutic care, and does not replace a licensed physician or pharmacist. Consult a qualified healthcare professional before starting any herb, supplement, or natural remedy, especially if you take medication, are pregnant, breastfeeding, managing a health condition, or preparing for surgery.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.rockodevelopment.meadowkind" target="_blank" rel="noopener">
+            <svg width="15" height="16" viewBox="0 0 15 16" fill="none" aria-hidden="true"><path d="M1.2 1.1C0.9 1.4 0.7 1.9 0.7 2.5V13.5C0.7 14.1 0.9 14.6 1.2 14.9L1.3 15L8.2 8.1V7.9L1.3 1L1.2 1.1Z" fill="currentColor"/><path d="M10.5 10.4L8.2 8.1V7.9L10.5 5.6L10.6 5.7L13.3 7.2C14.1 7.6 14.1 8.4 13.3 8.8L10.6 10.3L10.5 10.4Z" fill="currentColor"/><path d="M10.6 10.3L8.2 8L1.2 14.9C1.5 15.2 1.9 15.2 2.5 14.9L10.6 10.3Z" fill="currentColor"/><path d="M10.6 5.7L2.5 1.1C1.9 0.8 1.5 0.8 1.2 1.1L8.2 8L10.6 5.7Z" fill="currentColor"/></svg>
+            Get on Google Play
+          </a>
+          <a class="btn btn-outline" href="../policy/">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="more-guides" aria-label="More Meadowkind guides">
+  <div class="wrap">
+      <span class="guides-label">More Meadowkind Guides</span>
+      <a href="../drug-herb-interaction-checker/">Drug-Herb Interaction Checker</a>
+      <a href="../natural-herbal-remedies-guide/">Natural Herbal Remedies Guide</a>
+      <a href="../medicinal-plant-scanner/">Medicinal Plant Scanner</a>
+      <a href="../">Meadowkind Home</a>
+      <a href="../policy/">Privacy Policy</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="footer-brand">
+      <img src="../assets/img/meadowkind-icon.png" width="28" height="28" alt="">
+      <span>&copy; 2026 Meadowkind &middot; Operated by Rocko Development LLC</span>
+    </span>
+    <span class="footer-links">
+      <a href="../drug-herb-interaction-checker/">Drug-Herb Interaction Checker</a>
+      <a href="../evidence-labeled-herbs/">Evidence-Labeled Herbs</a>
+      <a href="../natural-herbal-remedies-guide/">Natural Herbal Remedies Guide</a>
+      <a href="../medicinal-plant-scanner/">Medicinal Plant Scanner</a>
+      <a href="../policy/">Privacy Policy</a>
+      <a href="mailto:contact@rockodevelopment.com">Contact</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
