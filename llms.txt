@@ -30,6 +30,11 @@ Meadowkind is an educational wellness reference for adults 18+, not a medical de
 - [Natural Herbal Remedies Guide](https://meadowkind.health/natural-herbal-remedies-guide/): 54 wellness concerns and 78 natural remedy practices organized for clear browsing, with Natural Recipe Studio, Daily Care Plans, Guided Breathwork & Meditations, and Practitioner Summary.
 - [Medicinal Plant Scanner](https://meadowkind.health/medicinal-plant-scanner/): Live camera plant scanner and medicinal plant identifier for leaves, flowers, and medicinal plants, with cross-checks against the Meadowkind herb library, safety notes, and lookalike awareness.
 
+## Blog
+
+- [Meadowkind Blog](https://meadowkind.health/blog/)
+- [Unknown Does Not Mean Safe: How to Check Herb and Medication Interactions Before Starting a Routine](https://meadowkind.health/blog/unknown-does-not-mean-safe-herb-medication-interactions/)
+
 ## Links
 
 - [Meadowkind product page](https://meadowkind.health/)
