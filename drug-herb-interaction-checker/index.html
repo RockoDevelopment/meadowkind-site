@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1E352B">
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Meadowkind is a drug-herb interaction checker and herb interaction checker that runs an herbal safety check across 176 medication and herb safety interactions. When an herb's interaction data is missing, the app marks it as unknown and tells you to check with a pharmacist or doctor.">
+  <meta name="description" content="Meadowkind is a drug-herb interaction checker and herb interaction checker that runs an herbal safety check across 176 medication and herb safety interactions. Built on one rule: Unknown does not mean safe.">
   <title>Drug-Herb Interaction Checker: Herbal Safety Check | Meadowkind</title>
   <link rel="canonical" href="https://meadowkind.health/drug-herb-interaction-checker/">
   <meta property="og:title" content="Drug-Herb Interaction Checker: Herbal Safety Check | Meadowkind">
-  <meta property="og:description" content="Meadowkind is a drug-herb interaction checker and herb interaction checker that runs an herbal safety check across 176 medication and herb safety interactions. When an herb's interaction data is missing, the app marks it as unknown and tells you to check with a pharmacist or doctor.">
+  <meta property="og:description" content="Meadowkind is a drug-herb interaction checker and herb interaction checker that runs an herbal safety check across 176 medication and herb safety interactions. Built on one rule: Unknown does not mean safe.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://meadowkind.health/drug-herb-interaction-checker/">
   <meta property="og:image" content="https://meadowkind.health/assets/img/meadowkind-icon.png">
@@ -359,6 +359,39 @@ a { color: var(--forest); }
   opacity: 0.96;
 }
 
+/* Editorial Safety Band */
+.principle-band {
+  background: var(--forest);
+  color: var(--cream);
+  padding: 58px 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(247, 244, 238, 0.08);
+}
+.principle-kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.principle-quote {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--cream);
+  margin: 0 auto 14px;
+  max-width: 780px;
+}
+.principle-sub {
+  margin: 0 auto;
+  max-width: 640px;
+  color: rgba(247, 244, 238, 0.8);
+  font-size: 16px;
+}
+
 /* Alternating Editorial Showcases */
 .showcase {
   padding: 88px 0;
@@ -434,6 +467,18 @@ a { color: var(--forest); }
   background: var(--sage);
   box-shadow: 0 0 0 3px var(--sage-soft);
 }
+.safety-rule-callout {
+  margin-top: 22px;
+  padding: 14px 18px;
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--terra);
+  border-radius: 12px;
+  font-size: 14.5px;
+  color: var(--forest);
+}
+.safety-rule-callout strong { font-weight: 700; }
+
 /* Showcase Media Stage */
 .showcase-media {
   display: flex;
@@ -800,7 +845,7 @@ footer.site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap
       "@id": "https://meadowkind.health/drug-herb-interaction-checker/",
       "url": "https://meadowkind.health/drug-herb-interaction-checker/",
       "name": "Drug-Herb Interaction Checker: Herbal Safety Check | Meadowkind",
-      "description": "Meadowkind is a drug-herb interaction checker and herb interaction checker that runs an herbal safety check across 176 medication and herb safety interactions. When an herb's interaction data is missing, the app marks it as unknown and tells you to check with a pharmacist or doctor.",
+      "description": "Meadowkind is a drug-herb interaction checker and herb interaction checker that runs an herbal safety check across 176 medication and herb safety interactions. Built on one rule: Unknown does not mean safe.",
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -842,7 +887,7 @@ footer.site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap
           "name": "How does Meadowkind check herb and medication interactions?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Before trying an herb, tea, or botanical supplement, you can run an herbal safety check across 176 medication and herb safety interactions. The drug-herb interaction checker reviews known cautions and flagged unknowns, and you can add your medications plus context like pregnancy, breastfeeding, or upcoming surgery. When an herb's interaction data is missing, the app marks it as unknown and tells you to check with a pharmacist or doctor."
+            "text": "Before trying an herb, tea, or botanical supplement, you can run an herbal safety check across 176 medication and herb safety interactions. The drug-herb interaction checker reviews known cautions and flagged unknowns, and you can add your medications plus context like pregnancy, breastfeeding, or upcoming surgery. It is built on one rule: Unknown does not mean safe."
           }
         },
         {
@@ -858,7 +903,7 @@ footer.site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap
           "name": "Does “unknown” mean an herb is safe to take with my medication?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Interaction and safety information may be incomplete, so review flagged cautions with a licensed clinician or pharmacist."
+            "text": "No. Meadowkind is built on one rule: Unknown does not mean safe. Interaction and safety information may be incomplete, so review flagged cautions with a licensed clinician or pharmacist."
           }
         }
       ]
@@ -928,6 +973,9 @@ footer.site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap
             <li>Use the drug-herb interaction checker to review known cautions and flagged unknowns</li>
             <li>Add your medications plus context like pregnancy, breastfeeding, or upcoming surgery</li>
         </ul>
+          <div class="safety-rule-callout">
+            <strong>Built on one rule:</strong> Unknown does not mean safe. Review flagged cautions with a licensed clinician or pharmacist.
+          </div>
       </div>
     </div>
   </section>
@@ -955,7 +1003,7 @@ footer.site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap
         <details class="faq-item" open>
           <summary><span>How does Meadowkind check herb and medication interactions?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
           <div class="faq-body">
-            <p>Before trying an herb, tea, or botanical supplement, you can run an herbal safety check across 176 medication and herb safety interactions. The drug-herb interaction checker reviews known cautions and flagged unknowns, and you can add your medications plus context like pregnancy, breastfeeding, or upcoming surgery. When an herb's interaction data is missing, the app marks it as unknown and tells you to check with a pharmacist or doctor.</p>
+            <p>Before trying an herb, tea, or botanical supplement, you can run an herbal safety check across 176 medication and herb safety interactions. The drug-herb interaction checker reviews known cautions and flagged unknowns, and you can add your medications plus context like pregnancy, breastfeeding, or upcoming surgery. It is built on one rule: Unknown does not mean safe.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -967,7 +1015,7 @@ footer.site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap
         <details class="faq-item">
           <summary><span>Does &ldquo;unknown&rdquo; mean an herb is safe to take with my medication?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
           <div class="faq-body">
-            <p>No. Interaction and safety information may be incomplete, so review flagged cautions with a licensed clinician or pharmacist.</p>
+            <p>No. Meadowkind is built on one rule: Unknown does not mean safe. Interaction and safety information may be incomplete, so review flagged cautions with a licensed clinician or pharmacist.</p>
           </div>
         </details>
       </div>

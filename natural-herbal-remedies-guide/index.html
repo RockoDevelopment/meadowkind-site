@@ -359,6 +359,39 @@ a { color: var(--forest); }
   opacity: 0.96;
 }
 
+/* Editorial Safety Band */
+.principle-band {
+  background: var(--forest);
+  color: var(--cream);
+  padding: 58px 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(247, 244, 238, 0.08);
+}
+.principle-kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.principle-quote {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--cream);
+  margin: 0 auto 14px;
+  max-width: 780px;
+}
+.principle-sub {
+  margin: 0 auto;
+  max-width: 640px;
+  color: rgba(247, 244, 238, 0.8);
+  font-size: 16px;
+}
+
 /* Alternating Editorial Showcases */
 .showcase {
   padding: 88px 0;
@@ -434,6 +467,18 @@ a { color: var(--forest); }
   background: var(--sage);
   box-shadow: 0 0 0 3px var(--sage-soft);
 }
+.safety-rule-callout {
+  margin-top: 22px;
+  padding: 14px 18px;
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--terra);
+  border-radius: 12px;
+  font-size: 14.5px;
+  color: var(--forest);
+}
+.safety-rule-callout strong { font-weight: 700; }
+
 /* Showcase Media Stage */
 .showcase-media {
   display: flex;
